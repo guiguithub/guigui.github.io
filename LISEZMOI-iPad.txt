@@ -1,0 +1,24 @@
+ROBO-LABO sur iPad / iPhone
+===========================
+
+Apple n'autorise pas d'installer une application en dehors de l'App Store sans compte développeur payant.
+La solution la plus simple : mettre ce dossier sur Internet UNE SEULE FOIS, puis "installer" le jeu sur l'écran d'accueil.
+Ensuite il fonctionne HORS CONNEXION, comme une vraie application (icône, plein écran, sauvegarde sur l'appareil).
+
+Étape 1 - Mettre le dossier en ligne (gratuit, 2 minutes)
+  a) Sur un ordinateur, extrais ce ZIP.
+  b) Va sur  https://app.netlify.com/drop  et glisse le dossier "Robo-Labo-iPad-iPhone" dans la page.
+     (Tu peux aussi utiliser GitHub Pages ou Cloudflare Pages.)
+  c) Netlify te donne une adresse en https:// : c'est l'adresse de TON jeu (tu peux la garder privée).
+
+Étape 2 - L'installer sur l'iPad / iPhone
+  a) Ouvre cette adresse dans Safari.
+  b) Touche le bouton Partager (le carré avec une flèche vers le haut).
+  c) Choisis "Sur l'écran d'accueil", puis "Ajouter".
+  d) Ouvre le jeu une première fois avec Internet : il télécharge tout (environ 14 Mo).
+     Après cela, tu peux le lancer sans connexion.
+
+Remarques
+- Il faut iOS / iPadOS 15 ou plus récent.
+- Sur Android, ça marche pareil avec Chrome ("Installer l'application").
+- Ce que tu écris en Python reste dans le jeu : il ne peut pas toucher à ton appareil.

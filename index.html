@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#33406b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Robo-Labo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage"></div>
+
+<div id="splash" class="panel">
+  <h1>🤖 Robo-Labo</h1>
+  <p>Fabrique ton robot pièce par pièce, câble-le, soude-le, puis apprends-lui à penser avec du vrai Python… jusqu'à ce qu'il apprenne tout seul !</p>
+  <div class="row" style="margin-top:0">
+    <button class="btn main" id="btnStart">▶ Jouer</button>
+    <button class="btn" id="btnEdit">🔧 Mon robot</button>
+    <button class="btn modeSwitch"></button>
+    <button class="btn hidden" id="btnInstall">📲 Installer</button>
+  </div>
+  <p class="small" style="margin-top:14px">Tout se passe dans le jeu : ce que tu codes ne touche que le robot, jamais ton ordinateur.</p>
+  <button class="btn small-btn" id="btnReset">🗑 Nouvelle partie</button>
+</div>
+
+<div id="builder" class="panel hidden">
+  <div class="ph"><b style="font-size:20px">🔧 Atelier de montage</b><button class="btn modeSwitch"></button></div>
+  <div class="tabs" id="tabs">
+    <button class="btn on" data-tab="outside">🎨 Extérieur</button>
+    <button class="btn" data-tab="inside">🔩 Intérieur</button>
+    <button class="btn" data-tab="char">🎭 Caractère</button>
+  </div>
+  <div id="tabBody"></div>
+  <h3>À quoi ça sert ?</h3><div id="infoBox"></div>
+  <h3>Compatibilité</h3><div id="meter"></div>
+  <div class="row sticky">
+    <button class="btn" id="btnTry">🎭 Blague</button>
+    <button class="btn go" id="btnOk">✅ Terminer</button>
+  </div>
+</div>
+
+<div id="hud" class="hidden">
+  <div id="tl">
+    <div class="chipbox">🤖 <span id="hudName"></span></div>
+    <div class="chipbox" style="display:flex;align-items:center;gap:8px">⚡ <div id="batt"><div id="battFill"></div></div></div>
+    <div class="chipbox" id="badges"></div>
+    <div class="chipbox" id="starBox" title="Étoiles ramassées dans le labo et gagnées dans les défis">⭐ <span id="stars">0</span></div>
+  </div>
+  <div id="tr">
+    <button class="btn modeSwitch"></button>
+    <button class="btn" id="btnPers" title="Personnalité">🎭</button>
+    <button class="btn" id="btnRobot">🔧</button>
+    <button class="btn" id="btnHelp">❓</button>
+  </div>
+  <div id="hint" class="panel hidden"></div>
+  <div id="joy"><div id="knob"></div></div>
+  <div id="br">
+    <button class="btn main hidden" id="btnUse">Interagir</button>
+    <button class="btn" id="btnGag">🎭</button>
+    <div id="keysHint" class="chipbox">ZQSD / flèches : bouger · Espace : blague · E : interagir · glisser : caméra · manette : stick + A</div>
+  </div>
+</div>
+
+<div id="bubble" class="hidden"></div>
+
+<div id="persPanel" class="panel hidden">
+  <div class="ph"><b style="font-size:18px">🎭 Personnalité de <span id="persName"></span></b><button class="btn" id="persClose">✕</button></div>
+  <div id="persBody"></div>
+  <div class="small" id="persSum" style="margin-top:6px"></div>
+</div>
+
+<div id="codePanel" class="panel hidden">
+  <div class="ph"><b style="font-size:18px"><span class="adult">💻 Terminal Python</span><span class="kidonly">💻 Programme du robot</span></b><span id="pyState" class="small adult"></span><span><button class="btn modeSwitch"></button> <button class="btn" id="codeClose">✕</button></span></div>
+  <div id="mission" class="adult"></div>
+  <div id="kidMission" class="kidonly"></div>
+  <div class="tabs adult"><button class="btn on" id="modeDisc">🧩 Boutons</button><button class="btn" id="modeCode">⌨️ Code</button></div>
+  <div id="palette" class="adult"></div>
+  <div class="kidonly" id="kidArea">
+    <div id="kidSeq"></div>
+    <div id="kidPal"></div>
+    <div class="row" style="margin-top:6px"><button class="btn go kbig" id="kidRun">▶ Lancer</button><button class="btn kbig" id="kidStop">■ Stop</button><button class="btn kbig" id="kidClear">🗑 Tout effacer</button><button class="btn kbig" id="kidPos">📍 Replacer</button></div>
+  </div>
+  <div id="codeWrap" class="adult">
+    <textarea id="codeArea" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+    <div id="codeView" class="hidden"></div>
+  </div>
+  <div id="codeMsg"></div>
+  <div class="row adult" style="margin-top:0">
+    <button class="btn go" id="runBtn">▶ Lancer</button>
+    <button class="btn" id="slowBtn">🐢 Lent</button>
+    <button class="btn" id="stepBtn">👣 Pas à pas</button>
+    <button class="btn" id="stopBtn">■</button>
+    <button class="btn" id="undoBtn">↩</button>
+    <button class="btn" id="clearBtn">🗑</button>
+    <button class="btn" id="resetPos">📍</button>
+  </div>
+  <div id="trace" class="hidden adult">
+    <div class="tr-head"><b>🔎 Dans la tête du robot</b>
+      <span><button class="btn mini" id="paceFast">⏩</button><button class="btn mini" id="paceSlow">🐢</button><button class="btn mini main" id="paceNext">Suivant ▶</button></span></div>
+    <div id="trEvent"></div>
+    <div class="tr-grid">
+      <div><h4>Pile d'appels</h4><div id="trStack"></div></div>
+      <div><h4>Variables</h4><div id="trVars"></div></div>
+    </div>
+    <h4>Actions du robot</h4><div id="trLog"></div>
+  </div>
+  <details id="memo" class="adult"><summary><b>Mémo Python</b></summary>
+    <code>avancer(2)</code> <code>reculer(1)</code> <code>tourner_gauche()</code> <code>tourner_droite()</code> <code>attendre(1)</code> <code>blague()</code><br>
+    <code>dire("Salut")</code> (haut-parleur) · <code>distance()</code> (capteur) · <code>touche()</code> (capteur)<br>
+    <code>for i in range(4):</code> répète · <code>while condition:</code> tant que · <code>if condition:</code> si<br>
+    <code>def ma_fonction():</code> crée une fonction · <code>x = 3</code> variable · <code># texte</code> commentaire<br>
+    Les lignes de dedans sont décalées de 4 espaces.
+  </details>
+</div>
+
+<div id="evo" class="panel hidden"></div>
+<div id="mg" class="hidden"></div>
+
+<div id="help" class="panel hidden">
+  <h1 style="font-size:24px">❓ Comment jouer</h1>
+  <p>🕹️ <b>Bouger</b> : ZQSD ou flèches, stick de la manette, ou joystick à l'écran.<br>
+  🎥 <b>Caméra</b> : glisse la souris ou le doigt (ou stick droit).<br>
+  🔌 <b>Interagir</b> : E, bouton A ou le bouton à l'écran, près d'un objet qui brille.<br>
+  🎭 <b>Blague</b> : Espace, bouton X ou 🎭.</p>
+  <p>🧒 <b>Mode enfant / adulte</b> : le bouton en haut change de mode à tout moment. Enfant = tout en images, les pièces s'arrangent toutes seules. Adulte = vrai Python et vraie électricité.<br>
+  🎭 <b>Personnalité</b> : les curseurs du bouton 🎭 changent le caractère de ton robot quand tu veux.<br>
+  ⭐ <b>Étoiles</b> : ramasse-les dans le labo, certaines sont bien cachées !</p>
+  <p>🧭 <b>Salles</b> : atelier au centre (🔧 établi = pièces internes), programmation au nord, capteurs à l'est, essais à l'ouest.<br>
+  ⚡ La batterie se vide en roulant : recharge sur la plateforme.</p>
+  <button class="btn go" id="helpClose">OK !</button>
+</div>
+
+<div id="toast" class="hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>
