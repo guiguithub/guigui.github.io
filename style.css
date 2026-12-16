@@ -200,3 +200,50 @@ body.kid .card b{font-size:15px}
 .kchoice.good{background:#b8f5d6}.kchoice.wrong{background:#ffe3e3;animation:shake .3s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 #starBox{font-size:18px}
+
+/* ===== Écran partagé (2 joueurs) ===== */
+#hud2>*{position:fixed}
+#tl2{left:calc(50% + 12px);top:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+#batt2{width:140px;height:14px;background:#e4e8f6;border-radius:8px;overflow:hidden;border:2px solid var(--ink)}
+#battFill2{height:100%;background:var(--ok)}
+#badges2{font-size:18px;letter-spacing:2px}
+#tr2{right:12px;top:12px;display:flex;gap:8px}
+#hint2{left:75%;bottom:14px;transform:translateX(-50%);max-width:min(380px,44vw);z-index:3}
+#br2{right:14px;bottom:14px;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+#bubble2{position:fixed;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px 12px;font-weight:700;max-width:220px;transform:translate(-50%,-100%);pointer-events:none;z-index:5;text-align:center}
+#bubble2:after{content:"";position:absolute;left:50%;bottom:-12px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--ink)}
+#divider{position:fixed;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:var(--ink);z-index:2;display:none}
+body.split #divider{display:block}
+body.split #tr{right:calc(50% + 12px)}
+body.split #hint{left:25%;max-width:min(380px,44vw)}
+body.split #br{right:calc(50% + 14px)}
+body.split #joy,body.split #keysHint{display:none!important}
+body.split #btnStart2{display:none}
+body.touch #btnStart2,body.touch #btnSplit{display:none}
+/* panneaux dans la moitié d'écran de leur joueur */
+body.split .panel.p0,body.split .panel.p1{top:auto!important;bottom:8px!important;height:62vh!important;max-height:62vh;width:calc(50vw - 16px)!important;right:auto!important;transform:none}
+body.split .panel.p0{left:8px!important}
+body.split .panel.p1{left:calc(50vw + 8px)!important}
+body.split #persPanel.p0,body.split #persPanel.p1{height:auto!important;max-height:62vh}
+body.split #mg.p0{inset:0 50% 0 0}
+body.split #mg.p1{inset:0 0 0 50%}
+body.split #mg .box{width:100%}
+body.split #tr,body.split #tr2{flex-direction:column;align-items:flex-end;gap:6px}
+body.split #tr .btn,body.split #tr2 .btn{padding:5px 9px;font-size:13px}
+body.split #hint{max-width:min(330px,40vw)}#hint2{max-width:min(330px,40vw)}
+#hint2 b{display:block;margin-bottom:2px}#hint2 small{opacity:.75}
+body.split #br{bottom:calc(14px + 150px)}
+#br2{bottom:164px!important}
+body.split .panel#hint,body.split .panel#hint2{font-size:13px;padding:10px 12px}
+
+/* mini-jeu de câblage plus clair */
+svg.board .term.hint{stroke:#ffd23f;stroke-width:6;animation:pulse 1s infinite}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin:6px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-2px;border:2px solid #fff;box-shadow:0 0 0 1px #9aa5c7}
+details.learn{background:#fff3c4;border-radius:12px;padding:6px 10px;margin-top:8px;font-size:13px;line-height:1.45}
+details.learn div{margin-top:4px}
+.goal{background:#e6f7ee;border-left:6px solid var(--ok);border-radius:10px;padding:6px 10px;margin:6px 0;font-size:13px;line-height:1.45}
+.expect{background:#eef2ff;border-left:6px solid #5b6ee1;border-radius:10px;padding:6px 10px;margin:6px 0;font-size:13px;line-height:1.45}
+.tpl{display:block;white-space:pre-wrap;background:#1f2540;color:#b5ffcf;border-radius:10px;padding:8px 10px;font:13px/1.5 Consolas,Menlo,monospace;margin:4px 0;user-select:text}
+.tpl b{color:#ffd23f}
+#mission code.tpl{background:#1f2540;color:#b5ffcf;padding:8px 10px;border-radius:10px}#mission code.tpl b{color:#ffd23f}

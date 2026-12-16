@@ -19,8 +19,10 @@
   <p>Fabrique ton robot pièce par pièce, câble-le, soude-le, puis apprends-lui à penser avec du vrai Python… jusqu'à ce qu'il apprenne tout seul !</p>
   <div class="row" style="margin-top:0">
     <button class="btn main" id="btnStart">▶ Jouer</button>
+    <button class="btn" id="btnStart2">👥 Jouer à 2 (écran partagé)</button>
     <button class="btn" id="btnEdit">🔧 Mon robot</button>
     <button class="btn modeSwitch"></button>
+    <button class="btn" id="btnStyle">🎬 Style</button>
     <button class="btn" id="btnQual">✨ Graphismes</button>
     <button class="btn hidden" id="btnInstall">📲 Installer</button>
   </div>
@@ -55,6 +57,7 @@
     <button class="btn modeSwitch"></button>
     <button class="btn" id="btnPers" title="Personnalité">🎭</button>
     <button class="btn" id="btnRobot">🔧</button>
+    <button class="btn" id="btnSplit">👥 Jouer à 2</button>
     <button class="btn" id="btnHelp">❓</button>
   </div>
   <div id="hint" class="panel hidden"></div>
@@ -65,6 +68,27 @@
     <div id="keysHint" class="chipbox">ZQSD / flèches : bouger · Espace : blague · E : interagir · glisser : caméra · manette : stick + A</div>
   </div>
 </div>
+
+<div id="hud2" class="hidden">
+  <div id="tl2">
+    <div class="chipbox">🤖 <span id="hudName2"></span></div>
+    <div class="chipbox" style="display:flex;align-items:center;gap:8px">⚡ <div id="batt2"><div id="battFill2"></div></div></div>
+    <div class="chipbox" id="badges2"></div>
+    <div class="chipbox">⭐ <span id="stars2">0</span></div>
+  </div>
+  <div id="tr2">
+    <button class="btn modeSwitch" data-p="1"></button>
+    <button class="btn" id="btnPers2" title="Personnalité">🎭</button>
+    <button class="btn" id="btnRobot2">🔧</button>
+  </div>
+  <div id="hint2" class="panel hidden"></div>
+  <div id="br2">
+    <button class="btn main hidden" id="btnUse2">Interagir</button>
+    <button class="btn" id="btnGag2">🎭</button>
+  </div>
+</div>
+<div id="divider"></div>
+<div id="bubble2" class="hidden"></div>
 
 <div id="bubble" class="hidden"></div>
 
@@ -130,7 +154,8 @@
   <p>🧒 <b>Mode enfant / adulte</b> : le bouton en haut change de mode à tout moment. Enfant = tout en images, les pièces s'arrangent toutes seules. Adulte = vrai Python et vraie électricité.<br>
   🎭 <b>Personnalité</b> : les curseurs du bouton 🎭 changent le caractère de ton robot quand tu veux.<br>
   ⭐ <b>Étoiles</b> : ramasse-les dans le labo, certaines sont bien cachées !</p>
-  <p>🧭 <b>Salles</b> : atelier au centre (🔧 établi = pièces internes), programmation au nord, capteurs à l'est, essais à l'ouest.<br>
+  <p>👥 <b>À deux (PC)</b> : bouton « Jouer à 2 ». Joueur 1 : ZQSD + Espace (blague) + E. Joueur 2 : flèches + Maj droite + Entrée. Manettes 1 et 2 aussi. Chacun a son robot, sa progression et son mode enfant/adulte. Un seul atelier/terminal à la fois.<br>
+  🧭 <b>Salles</b> : atelier au centre (🔧 établi = pièces internes), programmation au nord, capteurs à l'est, essais à l'ouest. La mezzanine est haute : passe dessous (borne de recharge) ou monte par la rampe.<br>
   ⚡ La batterie se vide en roulant : recharge sur la plateforme.</p>
   <button class="btn go" id="helpClose">OK !</button>
 </div>
